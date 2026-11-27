@@ -2,10 +2,52 @@
 
 ## Resume here
 
-- Stage: `v0.1.0-beta.1` is published — the first public beta (2026-09-05:
-  signed tag, GitHub Pre-release with five tarballs, five checksums, and the
-  aggregate candidate inventory, and five npm packages under the `beta`
-  dist-tag). Gate A, Gate B, and Gate C are complete.
+- `v0.1.0-beta.3` shipped on 2026-10-24 from `8c2b626`. It carries
+  D019 multi-target context and the layout index through
+  `norm-adapter-engine =0.1.0`, verified on pi `1.4.0`. The npm `beta` tag
+  points to `0.1.0-beta.3` and `latest` to `0.1.0-beta.1`.
+  [Beta.3 release review](beta3-release-review.md)
+- The published beta.3 passed the request-level lifecycle follow-up
+  on Pi `1.4.0`. The next release scope can be evaluated from this
+  baseline, host compatibility, and any upstream pin changes. WS-E
+  adoption follows the upstream `collect/v2` release and SDK support.
+  [WS-E](beta1-readiness-plan.md#ws-e--collectv2-adoption-after-norm-spec-020)
+
+### Post-beta.3 request verification (2026-11-27)
+
+The probe installed the exact npm beta.3 release into a fresh Pi agent
+directory, used its packaged native bridge and norm-spec `0.1.0-rc.1`
+payload, and captured outgoing requests at a loopback SSE provider.
+Separate fixtures exercised built-in tools and a shell call to the
+packaged CLI. Pi RPC delivered the status and notification events for
+the empty and failure sequence.
+
+- A direct first `write` into an unvisited sibling scope showed the
+  target rule on the request after the tool result. A separate `read`
+  followed by `edit` delivered the rule in the request issuing the edit.
+  Invoking the packaged `norm collect` on the existing parent before
+  writing delivered the target rule in the previous tool result, which
+  was visible in the request issuing the new-file write.
+- Reading five sibling directories in order (`a` through `e`) left
+  scopes `e, d, c, b` in the final request. The evicted `a` rule was
+  absent, and the shared root rule appeared once in every request.
+- Removing, restoring, invalidating, and restoring the root declaration
+  produced context counts `1, 0, 1, 0, 1` in order. The empty request
+  emitted `norm: empty @ .`. The invalid request emitted
+  `norm: context failed` and a notice containing `norm/parse/not-a1`.
+  Both requests dropped the prior convention message. Recovery restored
+  one copy of the rule and the normal status.
+- The Pi Skill now documents the four-target working set, the layout
+  index, next-request timing, and explicit collection before a write.
+  [Pi Skill](../../skills/pi-norm-spec/SKILL.md) ·
+  [DSH lifecycle scenarios](https://github.com/CyanoOrg/dsh-norm-spec/blob/main/docs/planning/reminder-lifecycle-plan.md)
+
+## Earlier execution milestones
+
+- The first public beta, `v0.1.0-beta.1`, shipped on 2026-09-05 with a signed
+  tag. The GitHub Pre-release included five tarballs, five checksums, and the
+  aggregate candidate inventory. Five npm packages went out under the `beta`
+  dist-tag. Gate A, Gate B, and Gate C are complete.
   Gate D's functional Alpha checkpoint is complete at exact package-inclusive
   candidate `f080395` with all four native hosted targets green.
 - D010 closes the enforcement-scope checkpoint: the pinned A1
@@ -40,7 +82,7 @@
   tracking now normalizes to the parent directory with `file_path` as a
   harmless alias, covered by a unit matrix and a real-pi-host subdirectory
   re-scoping E2E wired into `scripts/check-upstream-release.sh`.
-- Current objective: post-publication soak and watch. The exact candidate
+- Beta.1 post-publication soak and watch. The exact candidate
   `063737c` (PR #8, hosted run `33941813746` green) was tagged
   `v0.1.0-beta.1`, released as a GitHub Pre-release with eleven assets, and
   published to npm — four native packages first, then root, all under the

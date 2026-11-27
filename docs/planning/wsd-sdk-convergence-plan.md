@@ -56,9 +56,9 @@ Every phase runs the full applicable gates before the next starts.
 - [x] Real `scan` bridge method and the layout-index block per D019
       (WS-D item 3): bridge `scan` and `layoutIndex`, cached prefix block
       refreshed at session start and after `.norm` edits.
-- [ ] dsh-norm-spec swaps onto the same SDK version on its own track;
-      cross-adapter coordination happens through SDK SemVer, never
-      direct dependency.
+- [x] dsh-norm-spec adopted `norm-adapter-engine =0.1.0` on its own
+      track in 0.2.3 under D020. Cross-adapter coordination uses SDK
+      SemVer. [DSH 0.2.3 release](https://github.com/CyanoOrg/dsh-norm-spec/releases/tag/v0.2.3)
 
 ## Non-goals
 

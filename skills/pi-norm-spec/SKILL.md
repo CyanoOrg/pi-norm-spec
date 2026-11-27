@@ -11,12 +11,19 @@ authority; this adapter does not implement an alternative parser or validator.
 
 ## Runtime behavior
 
-- Before each provider turn, pi-norm-spec recollects conventions for one active
-  project path through the verified bundled Rust runtime.
-- The context is ordered most-specific first and injected only into that
-  provider call. It is not added to session history.
-- Built-in read/edit/write/search/list paths select the next active target.
-  Shell commands and custom-tool fields are not guessed for paths.
+- Before each provider request, pi-norm-spec recollects conventions for
+  up to four recently observed targets through the verified bundled Rust
+  runtime. Scopes appear most recent first, with conventions ordered most
+  specific first within each scope and shared declarations included once.
+- The convention message is ephemeral. Empty or failed collection removes
+  the previous message from the next request. Inspect `/norm-status` for
+  an empty result or the cause of a failure.
+- The layout index precedes the convention sections when rules are
+  available. Pi refreshes the layout snapshot at session start and after
+  a supported edit or write to a `.norm` file.
+- Built-in read, edit, and write track the file's parent for the next
+  provider request. Built-in grep, find, and ls track their observed
+  path. Shell and custom-tool paths require explicit collection.
 - A successful built-in write or edit triggers strict whole-project `.norm`
   validation. Green results update status without adding history; findings or
   validation failures are appended to that completed tool result as bounded
@@ -30,8 +37,17 @@ Post-edit feedback means the mutation already happened. It does not block,
 roll back, prove project-file compliance, or satisfy the hard-enforcement
 prerequisites.
 
-Run `/norm-status` to inspect runtime identity, the most recent target, the
-number of collected conventions, or a visible failure.
+Run `/norm-status` to inspect runtime identity, active targets, the number
+of collected conventions, or a visible failure.
+
+## Before modifying a target
+
+When rules need to be visible before the first modification, run the
+bundled `norm collect --root . --target <path>` and read the applicable
+referenced documents before issuing the write. For a new file, collect
+its existing parent directory. Automatic tracking can supply the next
+request after a supported tool observes a path. A read in the same tool
+batch as a write leaves no intervening model request for the new rules.
 
 ## Cold start
 
