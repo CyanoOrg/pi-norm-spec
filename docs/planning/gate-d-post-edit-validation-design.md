@@ -64,6 +64,23 @@ Session replacement or shutdown invalidates queued work through the lifecycle
 generation. Bridge cancellation is not reported as success or as a validation
 finding.
 
+### Per-call layout refresh follow-up
+
+On published beta.3, a parallel batch with a `.norm` write and an
+ordinary write left the next request with fresh rules and an old
+layout. A single `.norm` write refreshed both. The current extension
+stores the last mutation path in a session-level variable and later
+reads it from the validation queue. Serial validation leaves that
+shared path vulnerable to a sibling tool call replacing it.
+[Published beta.3 evidence](status.md#scope-handoff-and-lifecycle-follow-up-2026-12-09)
+
+Attribute each successful result to its own tool-call ID and path
+before enqueueing work. Exercise both result completion orders and
+check which layout and rule bodies actually reach the next request.
+Include a failed sibling, cancellation, and a session change in the
+regression matrix. This follow-up concerns refresh attribution
+within the existing soft-feedback design.
+
 ## Response validation
 
 The adapter accepts only `norm-spec/validate/v1` with:

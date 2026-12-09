@@ -113,3 +113,25 @@ allowed.
   visible failure, and recovery.
 - The sealed public payload test proves the production client can request and
   receive a real prompt context on every native hosted target.
+
+## Working-scope handoff follow-up
+
+The current D016/D019 implementation updates the recent target set at
+`tool_call`. A failed exploratory call can leave an unavailable target
+in that set. A later successful result in another directory can still
+lose its automatic rules when the next multi-target collection fails.
+[Published beta.3 evidence](status.md#scope-handoff-and-lifecycle-follow-up-2026-12-09)
+
+A follow-up decision should distinguish declared work targets, pending
+tool intents, and successfully observed paths. Associate pending paths
+with a tool-call ID and define when a result confirms or discards them.
+Route a required target's collection failure into a distinct diagnostic.
+Define scope exit separately from the existing four-directory eviction
+rule. Preserve scope-specific chains while reusing shared ancestors.
+
+Add request checks for a failed exploratory read followed by another
+successful read in B, an already tracked directory that disappears,
+explicit A completion before B's first write, and non-root recovery
+after compaction or resume. Check explicit collect results separately
+from the temporary message when testing retirement. Keep write
+preparation and enforcement proposals subject to the host decisions.
