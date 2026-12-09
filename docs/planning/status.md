@@ -42,6 +42,37 @@ the empty and failure sequence.
   [Pi Skill](../../skills/pi-norm-spec/SKILL.md) ·
   [DSH lifecycle scenarios](https://github.com/CyanoOrg/dsh-norm-spec/blob/main/docs/planning/reminder-lifecycle-plan.md)
 
+### Scope handoff and lifecycle follow-up (2026-12-09)
+
+Isolated Pi `1.4.0` sessions installed the published `0.1.0-beta.3`
+package and used a loopback provider. Request markers distinguished the
+ephemeral convention message from ordinary tool history. The failure
+and layout fixtures also captured Pi RPC status and notification events.
+
+- In one turn, the fixture read and wrote A before issuing its first
+  write in B. A and the root were still in the automatic message.
+  A direct B write received B's rule on the next request. Explicit
+  `norm collect` for B delivered it in the request issuing the write,
+  which then carried the root both in the reminder and in the result.
+  After B was written, the automatic message still contained A.
+- Renaming the old A directory away and then reading B successfully
+  cleared the entire automatic block and reported collection failure.
+  The earlier explicit B collect result stayed in the request.
+- Reading a nonexistent directory after a successful read in B drove
+  B's automatic body count through `0, 1, 0, 0` across the four
+  requests, even after a successful re-read in B. The RPC notice
+  reported `norm/path/not-found`.
+- A single built-in write to `.norm` refreshed both the rule and the
+  layout before the next request. In one parallel batch containing
+  both a `.norm` write and a regular Markdown write, the next request
+  had the new rule and the old layout. Both mutations ran through
+  post-edit validation.
+
+The next target and layout acceptance cases are tracked in the
+[context design](gate-d-design.md#working-scope-handoff-follow-up) and
+[post-edit design](gate-d-post-edit-validation-design.md#per-call-layout-refresh-follow-up).
+Use these baselines for WS-E and for any subsequent lifecycle patch.
+
 ## Earlier execution milestones
 
 - The first public beta, `v0.1.0-beta.1`, shipped on 2026-09-05 with a signed

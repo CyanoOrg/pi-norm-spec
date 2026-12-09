@@ -96,8 +96,12 @@ repository update order.
 
 ### WS-E — collect/v2 adoption (after norm-spec 0.2.0)
 
-Migrate the WS-D merge upstream when norm-spec ships batch collect;
-bump `productCompat` deliberately (`=0.1.0-rc.1` today).
+Migrate the WS-D merge upstream once batch collect is available and
+bump `productCompat` deliberately (`=0.1.0-rc.1` today). Preserve
+the request-level target-selection and refresh evidence. Compare
+requests with the
+[published beta.3 handoff baseline](status.md#scope-handoff-and-lifecycle-follow-up-2026-12-09)
+so projection equivalence and lifecycle changes have distinct evidence.
 
 ## Sequencing
 
